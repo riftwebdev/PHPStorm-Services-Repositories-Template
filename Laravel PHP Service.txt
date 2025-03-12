@@ -1,0 +1,56 @@
+<?php
+#parse("PHP File Header.php")
+#set($MODEL_VARIABLE = $MODEL_NAME.substring(0, 1).toLowerCase() + $MODEL_NAME.substring(1))
+#set($REPOSITORY = $MODEL_NAME + "Repository")
+#set($REPOSITORY_VARIABLE = $REPOSITORY.substring(0, 1).toLowerCase() + $REPOSITORY.substring(1))
+#if (${NAMESPACE})
+namespace ${NAMESPACE};
+
+#end
+
+use App\Models\\${MODEL_NAME};
+use App\Repositories\\${REPOSITORY};
+use Illuminate\Support\Collection;
+use Throwable;
+
+class ${NAME}
+{
+    public function __construct(
+        protected ${REPOSITORY} ${DS}${REPOSITORY_VARIABLE}
+    ) {
+    }
+    
+    public function all(): Collection
+    {
+        return ${DS}this->${REPOSITORY_VARIABLE}
+            ->all();
+    }
+
+    public function find(${DS}id): ?${MODEL_NAME}
+    {
+        return ${DS}this->${REPOSITORY_VARIABLE}
+            ->find(${DS}id);
+    }
+
+    public function store(): ?${MODEL_NAME}
+    {
+        return ${DS}this->${REPOSITORY_VARIABLE}
+            ->store();
+    }
+
+    public function update(${MODEL_NAME} ${DS}${MODEL_VARIABLE}): bool
+    {
+        return ${DS}this->${REPOSITORY_VARIABLE}
+            ->update(
+                ${DS}${MODEL_VARIABLE}
+            );
+    }
+
+    public function delete(${MODEL_NAME} ${DS}${MODEL_VARIABLE}): bool
+    {
+        return ${DS}this->${REPOSITORY_VARIABLE}
+            ->delete(
+                ${DS}${MODEL_VARIABLE}
+            );
+    }
+}

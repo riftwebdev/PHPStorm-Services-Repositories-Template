@@ -1,0 +1,68 @@
+<?php
+#parse("PHP File Header.php")
+#set($MODEL_VARIABLE = $MODEL_NAME.substring(0, 1).toLowerCase() + $MODEL_NAME.substring(1))
+#if (${NAMESPACE})
+namespace ${NAMESPACE};
+
+#end
+
+use App\Models\\${MODEL_NAME};
+use Illuminate\Support\Collection;
+use Throwable;
+
+class ${NAME}
+{
+    public function all(): Collection
+    {
+        try {
+            return ${MODEL_NAME}::all();
+        } catch (Throwable ${DS}e) {
+            report(${DS}e);
+            return collect();
+        }
+    }
+
+    public function find(${DS}id): ?${MODEL_NAME}
+    {
+        try {
+            return ${MODEL_NAME}::findOrFail(${DS}id);
+        } catch (Throwable ${DS}e) {
+            report(${DS}e);
+            return null;
+        }
+    }
+
+    public function store(): ?${MODEL_NAME}
+    {
+        try {
+            ${DS}data = [];
+
+            return ${MODEL_NAME}::create(${DS}data);
+        } catch (Throwable ${DS}e) {
+            report(${DS}e);
+            return null;
+        }
+    }
+
+    public function update(${MODEL_NAME} ${DS}${MODEL_VARIABLE}): bool
+    {
+        try {
+            ${DS}data = [];
+
+            return ${DS}${MODEL_VARIABLE}->update(${DS}data);
+        } catch (Throwable ${DS}e) {
+            report(${DS}e);
+            return false;
+        }
+    }
+
+    public function delete(${MODEL_NAME} ${DS}${MODEL_VARIABLE}): bool
+    {
+        try {
+            return ${DS}${MODEL_VARIABLE}->delete();
+        } catch (Throwable ${DS}e) {
+            report(${DS}e);
+            return false;
+        }
+    }
+}
